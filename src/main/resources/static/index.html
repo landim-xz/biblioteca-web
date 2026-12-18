@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblioteca Escolar</title>
+<link rel="stylesheet" href="/css/style.css"></head><body>
+<header><h1><svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> Biblioteca Escolar</h1><p>Alunos, acervo, empréstimos e ocorrências — Java + Spring Boot + MySQL</p></header>
+<main>
+<div class="stats">
+<div class="stat"><b id="sAlunos">-</b>Alunos</div><div class="stat"><b id="sAcervo">-</b>Itens no acervo</div>
+<div class="stat"><b id="sEmp">-</b>Empréstimos ativos</div><div class="stat"><b id="sOco">-</b>Ocorrências</div></div>
+<p id="msg"></p>
+<section class="grid">
+<div class="card"><h2>Novo aluno</h2><form id="fAluno">
+<input name="nome" placeholder="Nome" required><input name="matricula" placeholder="Matrícula" required>
+<input name="turma" placeholder="Turma"><input name="email" type="email" placeholder="E-mail">
+<button>Cadastrar aluno</button></form></div>
+<div class="card"><h2>Novo item do acervo</h2><form id="fAcervo">
+<input name="titulo" placeholder="Título" required><input name="autorEditora" placeholder="Autor/Editora">
+<select name="tipoItem"><option>LIVRO</option><option>REVISTA</option><option>JORNAL</option></select>
+<input name="genero" placeholder="Gênero"><input name="quantidadeTotal" type="number" min="1" value="1" placeholder="Quantidade">
+<input name="codigoIdentificador" placeholder="Código identificador"><button>Cadastrar item</button></form></div>
+<div class="card"><h2>Novo empréstimo</h2><form id="fEmp">
+<select name="idAluno" id="selAluno" required></select><select name="idItem" id="selItem" required></select>
+<input name="dias" type="number" min="1" value="7"><button>Registrar empréstimo</button></form></div>
+</section>
+<section class="card"><h2>Empréstimos</h2><table><thead><tr><th>Aluno</th><th>Item</th><th>Prevista</th><th>Status</th><th></th></tr></thead><tbody id="tbEmp"></tbody></table></section>
+<section class="grid">
+<div class="card"><h2>Alunos</h2><table><tbody id="tbAlunos"></tbody></table></div>
+<div class="card"><h2>Acervo</h2><table><tbody id="tbAcervo"></tbody></table></div>
+<div class="card"><h2>Ocorrências</h2>
+<form id="fOco">
+<select name="idEmprestimo" id="selEmp" required></select>
+<select name="tipo"><option value="DANO_LEVE">Dano leve</option><option value="DANO_GRAVE">Dano grave</option><option value="PERDA_ITEM">Perda do item</option><option value="ATRASO">Atraso</option></select>
+<input name="descricao" placeholder="Descrição">
+<input name="valorMulta" type="number" step="0.01" min="0" value="0" placeholder="Valor da multa (R$)">
+<button>Registrar ocorrência</button></form>
+<table><tbody id="tbOco"></tbody></table></div>
+</section></main>
+<script src="/js/app.js"></script></body></html>

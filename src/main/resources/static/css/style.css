@@ -1,0 +1,113 @@
+/* Biblioteca Escolar — folha de estilos */
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card-border: #27364d;
+  --input-bg: #0b1220;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dark: #082f49;
+  --success: #4ade80;
+  --error: #f87171;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Cabeçalho ---------- */
+header { padding: 32px 20px 8px; text-align: center; }
+header h1 {
+  margin: 0;
+  font-size: 2.1rem;
+  letter-spacing: .2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.logo-icon { width: 34px; height: 34px; color: var(--accent); flex: none; }
+header p { color: var(--muted); margin: 8px 0 0; }
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px 44px;
+  display: grid;
+  gap: 18px;
+}
+
+/* ---------- Estatísticas ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 18px;
+  color: var(--muted);
+}
+.stat b { display: block; font-size: 1.9rem; color: var(--accent); margin-bottom: 2px; }
+
+/* ---------- Mensagem de retorno ---------- */
+#msg { text-align: center; min-height: 1.3em; margin: 0; font-weight: 600; }
+#msg.ok { color: var(--success); }
+#msg.erro { color: var(--error); }
+
+/* ---------- Cards e formulários ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h2 { margin: 0 0 14px; font-size: 1.25rem; }
+
+input, select, button {
+  width: 100%;
+  padding: 11px 12px;
+  margin: 5px 0;
+  border-radius: 9px;
+  border: 1px solid #334155;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+button {
+  background: var(--accent);
+  color: var(--accent-dark);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  transition: filter .15s ease;
+}
+button:hover { filter: brightness(1.1); }
+
+/* ---------- Tabelas ---------- */
+table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+th, td { padding: 9px 8px; border-bottom: 1px solid #2b3a52; text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+td button { width: auto; padding: 7px 16px; margin: 0; }
+
+@media (max-width: 640px) {
+  header h1 { font-size: 1.6rem; }
+  .card { padding: 16px; }
+}
